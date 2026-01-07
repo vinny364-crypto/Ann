@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{height:100vh;background:linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),url("https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e");background-size:cover;background-position:center;overflow-x:hidden;color:white;display:flex;align-items:center;justify-content:center;}
+.container{max-width:600px;text-align:center;padding:20px;}
+.title{font-size:2.1rem;color:#ff4d6d;text-shadow:0 0 5px #ff4d6d,0 0 15px #ff1e56;animation:glow 2s infinite alternate;}
+.subtitle{margin-top:10px;font-size:1.1rem;color:#ffd6e0;text-shadow:0 0 10px #ff4d6d;}
+@keyframes glow{from{opacity:0.7;}to{opacity:1;}}
+.buttons{margin-top:30px;display:flex;flex-direction:column;gap:15px;justify-content:center;align-items:center;}
+.btn{padding:15px;font-size:1.3rem;border-radius:50px;cursor:pointer;border:2px solid #ff4d6d;background:transparent;color:white;width:180px;height:50px;display:flex;align-items:center;justify-content:center;transition:transform 0.3s;}
+.btn:hover{transform:scale(1.05);}
+.option{border:2px solid #ff6eab;box-shadow:0 0 10px #ff6eab,0 0 20px #ff1eab;width:70px;height:70px;border-radius:50%;font-size:2rem;cursor:pointer;}
+.message{margin-top:25px;font-size:1.1rem;display:none;color:#ffd6e0;text-shadow:0 0 10px #ff4d6d;text-align:center;}
+.heart{position:absolute;font-size:24px;animation:float 6s linear infinite;}
+@keyframes float{0%{transform:translateY(100vh) scale(1);opacity:1;}100%{transform:translateY(-10vh) scale(1.5);opacity:0;}}
+.section{display:none;margin-top:20px;padding:20px;background:rgba(0,0,0,0.6);border:2px solid #ff4d6d;border-radius:15px;max-height:400px;overflow-y:auto;text-align:left;}
+.section h3{text-align:center;margin-bottom:10px;}
+.photo-gallery{display:flex;margin-top:20px;gap:10px;flex-wrap:wrap;justify-content:center;}
+.photo-gallery img{width:120px;height:120px;object-fit:cover;border-radius:10px;border:2px solid #ff4d6d;cursor:pointer;transition:transform 0.3s;}
+.photo-gallery img:hover{transform:scale(1.1);}
+@media(min-width:768px){.photo-gallery img{width:150px;height:150px;}}
+.back-btn{margin-top:10px;padding:10px 20px;font-size:1rem;border-radius:50px;border:2px solid #ff4d6d;color:white;background:transparent;cursor:pointer;box-shadow:0 0 10px #ff4d6d;}
+.youtube-link{color:#ffd6e0;font-size:1.2rem;text-decoration:none;}
+.youtube-link:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="title">Happy Anniversary, My Love ❤️</div>
+  <div class="subtitle">I have a little gift for you 🎁</div>
+
+  <!-- Initial Yes / No buttons -->
+  <div class="buttons" id="main-buttons">
+    <button class="btn yes" onclick="yesClicked()">Yes Please 😍</button>
+    <button class="btn no" onclick="noClicked()">No Thank You 🙈</button>
+  </div>
+
+  <!-- Surprise icons for Yes -->
+  <div class="buttons" id="option-buttons" style="display:none;flex-direction:row;gap:20px;flex-wrap:wrap;justify-content:center;"></div>
+  
+  <!-- Back button for icons menu -->
+  <div style="display:none;text-align:center;margin-top:10px;" id="icons-back">
+    <button class="back-btn" onclick="backToStartFromIcons()">Back</button>
+  </div>
+
+  <!-- Message for No -->
+  <div class="section" id="no-message">
+    <p>I promise you will love it 🥹</p>
+    <button class="back-btn" onclick="backToStart()">Back</button>
+  </div>
+
+  <!-- Letter -->
+  <div class="section" id="letter">
+    <h3>💌 My Romantic Letter</h3>
+    <p>Dear love, every moment with you is magical. You make my heart smile, my days brighter, and my life complete. Thank you for being my everything. 🥰💖</p>
+    <p>I cherish our laughter, our cuddles, and our endless conversations. You are my soulmate, my best friend, and the love of my life. Happy anniversary, my love! ❤️</p>
+    <button class="back-btn" onclick="backToOptions()">Back</button>
+  </div>
+
+  <!-- Photos -->
+  <div class="section" id="photos">
+    <h3>📷 Our Couple Moments</h3>
+    <div class="photo-gallery">
+      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400" alt="Couple 1">
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400" alt="Couple 2">
+    </div>
+    <button class="back-btn" onclick="backToOptions()">Back</button>
+  </div>
+
+  <!-- Song Section -->
+  <div class="section" id="song">
+    <h3>🎵 Our Songs</h3>
+    <button class="btn" id="music-btn" onclick="showMusicLinks()">Click to watch 🎶</button>
+    <div id="music-links" style="display:none; margin-top:15px; text-align:center;">
+      <div style="margin-bottom:15px;">
+        <a href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" class="youtube-link">Perfect by Ed Sheeran 🎶</a>
+      </div>
+      <div>
+        <a href="https://www.youtube.com/watch?v=DpHkvXG5vdk" target="_blank" class="youtube-link">Perfect Design by Nyashinski 🎶</a>
+      </div>
+    </div>
+    <button class="back-btn" onclick="backToOptions()">Back</button>
+  </div>
+
+  <!-- Reasons -->
+  <div class="section" id="reasons">
+    <h3>💖 4 Romantic Reasons I Love You</h3>
+    <ul>
+      <li>Your smile lights up my world 😍</li>
+      <li>Your kindness melts my heart 🥹</li>
+      <li>Your laugh is my favorite melody 😘</li>
+      <li>Every moment with you is magical 💖</li>
+    </ul>
+    <button class="back-btn" onclick="backToOptions()">Back</button>
+  </div>
+</div>
+
+<script>
+// Floating hearts
+function createHeart(){const heart=document.createElement("div");heart.className="heart";heart.innerHTML="❤️";heart.style.left=Math.random()*100+"vw";heart.style.animationDuration=(Math.random()*3+4)+"s";document.body.appendChild(heart);setTimeout(()=>heart.remove(),6000);}
+setInterval(createHeart,600);
+
+// Buttons logic
+function noClicked(){document.getElementById('main-buttons').style.display='none';document.getElementById('no-message').style.display='block';}
+function yesClicked(){
+  document.getElementById('main-buttons').style.display='none';
+  document.getElementById('icons-back').style.display='block';
+  const optionBtns=document.getElementById('option-buttons');
+  optionBtns.style.display='flex';
+  const options=[
+    {icon:"✉️",id:'letter'},
+    {icon:"📷",id:'photos'},
+    {icon:"🎵",id:'song'},
+    {icon:"💖",id:'reasons'}
+  ];
+  optionBtns.innerHTML="";
+  options.forEach(opt=>{
+    const btn=document.createElement("button");
+    btn.className="btn option";
+    btn.innerHTML=opt.icon;
+    btn.onclick=()=>openSection(opt.id);
+    optionBtns.appendChild(btn);
+  });
+}
+
+// Open section
+function openSection(id){
+  document.getElementById('option-buttons').style.display='none';
+  document.getElementById('icons-back').style.display='none';
+  document.getElementById('no-message').style.display='none';
+  ['letter','photos','song','reasons'].forEach(sec=>document.getElementById(sec).style.display='none');
+  document.getElementById(id).style.display='block';
+  for(let i=0;i<20;i++){setTimeout(createHeart,i*100);}
+}
+
+// Back functions
+function backToOptions(){['letter','photos','song','reasons'].forEach(sec=>document.getElementById(sec).style.display='none');document.getElementById('option-buttons').style.display='flex';document.getElementById('icons-back').style.display='block';}
+function backToStartFromIcons(){document.getElementById('option-buttons').style.display='none';document.getElementById('icons-back').style.display='none';document.getElementById('main-buttons').style.display='flex';}
+function backToStart(){document.getElementById('no-message').style.display='none';document.getElementById('main-buttons').style.display='flex';}
+function showMusicLinks(){document.getElementById('music-links').style.display='block';document.getElementById('music-btn').style.display='none';}
+</script>
+</body>
+</html>
